@@ -1,4 +1,3 @@
-import mixpanel from 'mixpanel-browser';
 import { useMemo, useState } from 'react';
 import { FieldValues } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -187,7 +186,6 @@ const CancellationReason = (): JSX.Element => {
           loading: loading || cancelTelemedAppointment.isPending,
           submitLabel: t('cancel.cancelButton'),
           onBack: () => {
-            mixpanel.track(eventName, { patientFlow: visitType });
             navigate(-1);
           },
         }}

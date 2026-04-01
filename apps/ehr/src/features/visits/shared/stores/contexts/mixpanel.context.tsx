@@ -1,4 +1,4 @@
-import mixpanel, { Config, Dict } from 'mixpanel-browser';
+import { Config, Dict } from 'mixpanel-browser';
 import { createContext, PropsWithChildren, Provider, ProviderExoticComponent, ReactElement, useRef } from 'react';
 
 export interface MixpanelContextProps {
@@ -18,9 +18,7 @@ export const MixpanelContextProvider = (
   if (!token) {
     console.error('Mixpanel token is not set');
   } else if (!isMixpanelInitiated.current) {
-    mixpanel.init(token, config);
     if (registerProps) {
-      mixpanel.register(registerProps);
     }
 
     isMixpanelInitiated.current = true;

@@ -3,6 +3,8 @@ import express, { NextFunction, Request, Response } from 'express';
 import zambdasSpec from '../../../../config/oystehr/zambdas.json';
 import { expressLambda } from './utils';
 
+const ZAMBDA_PORT = 3006;
+
 const app = express();
 
 app.use(express.text({ type: '*/*', limit: '6mb' }));
@@ -38,8 +40,8 @@ registerRoutes();
 
 // Only start the server if not in test environment
 if (process.env.VITEST !== 'true') {
-  app.listen(3000, () => {
-    console.log(`Zambda local server is running on port 3000`);
+  app.listen(ZAMBDA_PORT, () => {
+    console.log(`Zambda local server is running on port ${ZAMBDA_PORT}`);
   });
 }
 

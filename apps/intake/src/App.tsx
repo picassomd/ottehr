@@ -1,6 +1,5 @@
 import { useAuth0 } from '@auth0/auth0-react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import mixpanel from 'mixpanel-browser';
 import { useEffect } from 'react';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
@@ -274,17 +273,9 @@ function App(): JSX.Element {
   useIOSAppSync();
 
   const { user } = useAuth0();
-  useEffect(() => {
-    mixpanel.identify();
-  }, []);
-  useEffect(() => {
-    // user.name = user's verified phone number
-    if (user?.name) {
-      mixpanel.people.set({
-        $phone: user.name,
-      });
-    }
-  }, [user?.name]);
+  // useEffect(() => {
+  //   mixpanel.identify();
+  // }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
