@@ -147,7 +147,7 @@ async function populateSecrets({ pathToEnvFile, useIac }: { pathToEnvFile: strin
       secrets[key] = value;
     }
   });
-  console.log('Populated secrets' /*, JSON.stringify(secrets)*/);
+  console.log('Populated secrets', JSON.stringify(secrets));
 }
 
 const singleValueHeaders = (input: IncomingHttpHeaders): APIGatewayProxyEventHeaders => {
