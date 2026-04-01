@@ -8,12 +8,11 @@
       "allowedCallbackUrls": [
         "#{var/PATIENT_ALLOWED_URL_1}",
         "#{var/PATIENT_ALLOWED_URL_2}",
-        "#{var/PATIENT_ALLOWED_URL_3}",
-        "#{var/PATIENT_ALLOWED_URL_4}"
+        "#{var/PATIENT_ALLOWED_URL_3}"
       ],
-      "allowedLogoutUrls": ["#{var/PATIENT_ALLOWED_URL_1}", "#{var/PATIENT_ALLOWED_URL_4}"],
-      "allowedWebOriginsUrls": ["#{var/PATIENT_ALLOWED_URL_1}", "#{var/PATIENT_ALLOWED_URL_4}"],
-      "allowedCORSOriginsUrls": ["#{var/PATIENT_ALLOWED_URL_1}", "#{var/PATIENT_ALLOWED_URL_4}"],
+      "allowedLogoutUrls": ["#{var/PATIENT_ALLOWED_URL_1}"],
+      "allowedWebOriginsUrls": ["#{var/PATIENT_ALLOWED_URL_1}"],
+      "allowedCORSOriginsUrls": ["#{var/PATIENT_ALLOWED_URL_1}"],
       "loginWithEmailEnabled": true,
       "passwordlessSMS": true,
       "mfaEnabled": false,

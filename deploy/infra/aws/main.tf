@@ -3,6 +3,7 @@ terraform {
     aws = {
       source  = "hashicorp/aws"
       version = "6.13.0"
+      configuration_aliases = [aws.use1]
     }
   }
 }
@@ -83,6 +84,7 @@ data "aws_acm_certificate" "ehr_cert" {
   domain      = var.ehr_cert_domain
   statuses    = ["ISSUED"]
   most_recent = true
+  provider = aws.use1
 }
 
 resource "aws_cloudfront_distribution" "ehr_cf" {
@@ -211,6 +213,7 @@ data "aws_acm_certificate" "patient_portal_cert" {
   domain      = var.patient_portal_cert_domain
   statuses    = ["ISSUED"]
   most_recent = true
+  provider = aws.use1
 }
 
 resource "aws_cloudfront_distribution" "patient_portal_cf" {

@@ -8,13 +8,21 @@ terraform {
 
 provider "aws" {
   profile = var.aws_profile
+  region = "us-east-2"
+}
+
+provider "aws" {
+  profile = var.aws_profile
+  alias = "use1"
+  region = "us-east-1"
 }
 
 module "infra" {
   count  = local.not_local_env_resource_count
   source = "./infra/aws"
   providers = {
-    aws = aws
+    aws = aws,
+    aws.use1 = aws.use1
   }
   project_id                 = var.project_id
   ehr_bucket_name            = var.ehr_bucket_name

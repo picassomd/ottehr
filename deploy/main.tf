@@ -140,3 +140,19 @@ module "apps_upload" {
   ehr_hash                           = one(module.ottehr_apps[*].ehr_hash)
   patient_portal_hash                = one(module.ottehr_apps[*].patient_portal_hash)
 }
+
+import {
+  to = module.infra[0].aws_cloudfront_distribution.ehr_cf
+  id = "EH4XS7004UBH7"
+}
+
+import {
+  to = module.infra[0].aws_cloudfront_distribution.patient_portal_cf
+  id = "EYB0QQU4A6YSB"
+}
+
+provider "aws" {
+  profile = var.aws_profile
+  alias = "use1"
+  region = "us-east-1"
+}
